@@ -1,0 +1,95 @@
+<div align="center">
+
+# 🛠️ GTA VI — Crash Fix `0x887A0006` (`DXGI_ERROR_DEVICE_HUNG`)
+
+**Creado y mantenido por [Zycode Corp](https://github.com) • Compatible con AURA, VODKA y cualquier otro launcher**
+
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6?style=for-the-badge&logo=windows)](https://github.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](./LICENSE)
+[![Status](https://img.shields.io/badge/Status-Verified%20Working-F59E0B?style=for-the-badge)](#)
+
+⭐ **Si este parche te solucionó el cierre inesperado del juego, deja una estrella (Star) en el repositorio para ayudar a otros jugadores.** ⭐
+
+</div>
+
+---
+
+## 📌 ¿Qué corrige este parche?
+
+Corrige el cierre inesperado **`0x887A0006`** (`DXGI_ERROR_DEVICE_HUNG` / `device removed while checking relay fences`), uno de los errores más comunes al ejecutar **GTA VI** en Windows cuando entras a escenas pesadas, edificios o misiones.
+
+### ¿Por qué ocurre?
+En ciertas zonas del mapa la GPU tarda entre **3 y 6 segundos** en completar un lote pesado de comandos gráficos. **Windows trae por defecto un límite de solo 2 segundos (`TdrDelay = 2s`)**: cuando se supera ese tiempo, Windows asume que la gráfica se congeló, **corta el controlador de video y cierra el juego inmediatamente** con el error `0x887A0006`.
+
+### ¿Qué hace el script `aplicar-fix-crash-0x887A0006-ADMIN.cmd`?
+1. **Ajuste universal de Windows (`TdrDelay` y `TdrDdiDelay` = `10` segundos):**
+   - Le da a tu tarjeta gráfica hasta **10 segundos** para terminar cargas pesadas sin que Windows cierre el juego.
+   - **Funciona en cualquier launcher** que ejecute GTA VI en Windows.
+2. **Fix automático opcional para AURA (NVIDIA):**
+   - Si colocas el archivo dentro de tu carpeta de **AURA** (junto a `engine\aura.exe`), detecta automáticamente el motor y ejecuta **`aura.exe nvprofile`** para fijar el *shader heap* de NVIDIA en **1024 MiB** (previene también `0x887A0005`).
+   - Si usas **VODKA** u otro launcher, simplemente omite ese paso y aplica el fix universal de Windows sin errores.
+
+---
+
+## ✅ Launchers compatibles
+
+| Launcher | Compatible | Qué aplica automáticamente |
+| :--- | :---: | :--- |
+| **AURA (v1.1.x+)** | ✅ Sí | Fix universal `TdrDelay = 10s` + `aura.exe nvprofile` (si está en la carpeta de AURA) |
+| **VODKA** | ✅ Sí | Fix universal `TdrDelay = 10s` |
+| **Otros launchers / forks en Windows** | ✅ Sí | Fix universal `TdrDelay = 10s` |
+
+> *(No incluye archivos del juego. Es 100% código abierto `.cmd`, legible con el Bloc de notas y totalmente reversible).*
+
+---
+
+## 🎯 ¿Cuándo debes usar este parche?
+
+Úsalo si experimentas cualquiera de estos síntomas:
+- El juego se cierra **siempre en la misma misión, edificio o zona del mapa**.
+- En los logs (`play.log` / `crashes.log`) aparece **`0x887A0006`**, **`DXGI_ERROR_DEVICE_HUNG`**, **`device removed`** o **`relay fences`**.
+- Juegas con tarjetas gráficas de gama media/baja (ej. **GTX 1650 / GTX 1660 / GTX 1660 SUPER / RTX 2060 / 3050**, etc.) donde los lotes de comandos pesados tardan más de 2 segundos.
+
+---
+
+## 🚀 Instalación paso a paso (1 minuto)
+
+1. **Descarga** el archivo [`aplicar-fix-crash-0x887A0006-ADMIN.cmd`](./aplicar-fix-crash-0x887A0006-ADMIN.cmd) (o bájalo desde la pestaña **Releases**).
+2. *(Opcional si usas AURA)*: colócalo en la carpeta principal de AURA (donde está `options.ini` y la carpeta `engine\`).
+   - Si usas **VODKA** u otro launcher, puedes ejecutarlo desde cualquier carpeta (Escritorio, Descargas, etc.).
+3. Haz **clic derecho** sobre **`aplicar-fix-crash-0x887A0006-ADMIN.cmd`** → **«Ejecutar como administrador»**.
+4. Espera a que muestre **`[OK]`** y **`DONE! / LISTO!`**.
+5. **Reinicia tu PC una sola vez** para que Windows aplique el nuevo valor `TdrDelay = 10`.
+6. Abre tu launcher y disfruta el juego sin cierres por TDR.
+
+---
+
+## ↩️ Cómo revertir el cambio (100% reversible)
+
+Si alguna vez deseas volver al comportamiento original de Windows (`2` segundos por defecto):
+1. Haz **clic derecho** en [`revert-fix-crash-0x887A0006-ADMIN.cmd`](./revert-fix-crash-0x887A0006-ADMIN.cmd) → **«Ejecutar como administrador»**.
+2. Reinicia tu PC una vez.
+
+---
+
+## 🇬🇧 English Summary
+
+**Created by Zycode Corp** — Universal Windows fix for the **`0x887A0006` (`DXGI_ERROR_DEVICE_HUNG` / `device removed`)** crash while running **GTA VI** with **AURA**, **VODKA**, or **any other Windows launcher**.
+
+- **Why it happens:** Heavy scenes/missions can keep the GPU busy for >2 seconds; Windows' default `TdrDelay` (2s) kills the driver and crashes the game.
+- **What this `.cmd` does:**
+  1. Sets `TdrDelay` and `TdrDdiDelay` to **`10` seconds** in `HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers` (universal fix).
+  2. Automatically runs `engine\aura.exe nvprofile` (**1024 MiB NVIDIA shader heap**) if placed inside an AURA folder.
+- **How to use:** Download `aplicar-fix-crash-0x887A0006-ADMIN.cmd` → **Right-click → Run as administrator** → **Restart your PC once**.
+- **Revert anytime:** Run `revert-fix-crash-0x887A0006-ADMIN.cmd` as administrator and restart.
+
+---
+
+<div align="center">
+
+### 👤 Autor / Creator
+**Zycode Corp**
+
+⭐ **¿Te funcionó? ¡Apoya el proyecto dejando una estrella (Star) en la parte superior!** ⭐
+
+</div>
