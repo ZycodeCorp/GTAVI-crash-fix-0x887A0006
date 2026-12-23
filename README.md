@@ -4,7 +4,7 @@
 
 **Creado y mantenido por [Zycode Corp](https://github.com/ZycodeCorp) • Compatible con AURA, VODKA y cualquier otro launcher**
 
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6?style=for-the-badge&logo=windows)](https://github.com/ZycodeCorp/gtavi-crash-fix-0x887A0006)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6?style=for-the-badge&logo=windows)](https://github.com/ZycodeCorp/GTAVI-crash-fix-0x887A0006)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](./LICENSE)
 [![Status](https://img.shields.io/badge/Status-Verified%20Working-F59E0B?style=for-the-badge)](#)
 [![VirusTotal](https://img.shields.io/badge/VirusTotal-0%2F62%20Clean-22C55E?style=for-the-badge&logo=virustotal)](https://www.virustotal.com/gui/file/476ee7d52c6fe889e89f26912e0d22784d5ee1232c41fc7b67c49acf7c3f1329)
@@ -100,6 +100,11 @@ Si alguna vez deseas volver al comportamiento original de Windows (`2` segundos 
 <div align="center">
 
 ### 👤 Autor / Creator
+
+<a href="https://github.com/ZycodeCorp">
+  <img src="https://github.com/ZycodeCorp.png?size=240" alt="Zycode Corp Logo" width="96" height="96" style="border-radius: 16px;" />
+</a>
+
 **Zycode Corp**
 
 ⭐ **¿Te funcionó? ¡Apoya el proyecto dejando una estrella (Star) en la parte superior!** ⭐
