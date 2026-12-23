@@ -1,0 +1,26 @@
+name: Attach Release Assets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*.cmd'
+      - '.github/workflows/attach-release-assets.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload CMD files to v1.0.0 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload v1.0.0 \
+            aplicar-fix-crash-0x887A0006-ADMIN.cmd \
+            revert-fix-crash-0x887A0006-ADMIN.cmd \
+            --clobber
