@@ -2,11 +2,12 @@
 
 # 🛠️ GTA VI — Crash Fix `0x887A0006` (`DXGI_ERROR_DEVICE_HUNG`)
 
-**Creado y mantenido por [Zycode Corp](https://github.com) • Compatible con AURA, VODKA y cualquier otro launcher**
+**Creado y mantenido por [Zycode Corp](https://github.com/ZycodeCorp) • Compatible con AURA, VODKA y cualquier otro launcher**
 
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6?style=for-the-badge&logo=windows)](https://github.com)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6?style=for-the-badge&logo=windows)](https://github.com/ZycodeCorp/gtavi-crash-fix-0x887A0006)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](./LICENSE)
 [![Status](https://img.shields.io/badge/Status-Verified%20Working-F59E0B?style=for-the-badge)](#)
+[![VirusTotal](https://img.shields.io/badge/VirusTotal-0%2F62%20Clean-22C55E?style=for-the-badge&logo=virustotal)](https://www.virustotal.com/gui/file/476ee7d52c6fe889e89f26912e0d22784d5ee1232c41fc7b67c49acf7c3f1329)
 
 ⭐ **Si este parche te solucionó el cierre inesperado del juego, deja una estrella (Star) en el repositorio para ayudar a otros jugadores.** ⭐
 
@@ -40,6 +41,17 @@ En ciertas zonas del mapa la GPU tarda entre **3 y 6 segundos** en completar un 
 | **Otros launchers / forks en Windows** | ✅ Sí | Fix universal `TdrDelay = 10s` |
 
 > *(No incluye archivos del juego. Es 100% código abierto `.cmd`, legible con el Bloc de notas y totalmente reversible).*
+
+---
+
+## 🛡️ Verificación de Seguridad (VirusTotal)
+
+Ambos scripts `.cmd` son de código abierto y fueron escaneados en VirusTotal con **0 detecciones**:
+
+| Archivo | Resultado | SHA-256 | Reporte |
+| :--- | :---: | :--- | :---: |
+| `aplicar-fix-crash-0x887A0006-ADMIN.cmd` | ✅ **0/62** | `476ee7d52c6fe889e89f26912e0d22784d5ee1232c41fc7b67c49acf7c3f1329` | [Ver reporte](https://www.virustotal.com/gui/file/476ee7d52c6fe889e89f26912e0d22784d5ee1232c41fc7b67c49acf7c3f1329) |
+| `revert-fix-crash-0x887A0006-ADMIN.cmd` | ✅ **0/61** | `1f0c430153f0bcb47ca4203412a17097103cb05eebddd32e55374f5ec0cb6506` | [Ver reporte](https://www.virustotal.com/gui/file/1f0c430153f0bcb47ca4203412a17097103cb05eebddd32e55374f5ec0cb6506) |
 
 ---
 
